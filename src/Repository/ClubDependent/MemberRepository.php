@@ -134,8 +134,8 @@ class MemberRepository extends ServiceEntityRepository implements ClubLinkedInte
       ->setParameter('club', $club);
 
     $qb
-      ->addOrderBy('u.lastname', 'ASC')
-      ->addOrderBy('u.firstname', 'ASC');
+      ->addOrderBy('u.lastname', \SortDirection::Ascending)
+      ->addOrderBy('u.firstname', \SortDirection::Ascending);
 
     return $qb->getQuery()->getResult();
   }

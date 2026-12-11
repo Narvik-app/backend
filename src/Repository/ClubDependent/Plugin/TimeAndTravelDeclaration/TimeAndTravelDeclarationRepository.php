@@ -39,8 +39,8 @@ class TimeAndTravelDeclarationRepository extends ServiceEntityRepository impleme
       ->setParameter('club', $club)
       ->setParameter('start', $start)
       ->setParameter('end', $end)
-      ->orderBy('d.member', 'ASC')
-      ->addOrderBy('d.date', 'ASC');
+      ->orderBy('d.member', \SortDirection::Ascending)
+      ->addOrderBy('d.date', \SortDirection::Ascending);
 
     if ($members) {
       $qb->andWhere('d.member IN (:members)')->setParameter('members', $members);
@@ -57,8 +57,8 @@ class TimeAndTravelDeclarationRepository extends ServiceEntityRepository impleme
     $qb = $this->createQueryBuilder('d')
       ->andWhere('d.export = :export')
       ->setParameter('export', $export)
-      ->orderBy('d.member', 'ASC')
-      ->addOrderBy('d.date', 'ASC');
+      ->orderBy('d.member', \SortDirection::Ascending)
+      ->addOrderBy('d.date', \SortDirection::Ascending);
 
     if ($members) {
       $qb->andWhere('d.member IN (:members)')->setParameter('members', $members);

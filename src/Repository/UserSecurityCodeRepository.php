@@ -24,8 +24,8 @@ class UserSecurityCodeRepository extends ServiceEntityRepository {
                 ->setParameter('securityCode', $securityCode)
                 ->setParameter('trigger', $trigger)
                 ->setParameter('expire_at', new \DateTimeImmutable())
-                ->orderBy('m.createdAt', 'DESC')
-                ->orderBy('m.id', 'DESC')
+                ->orderBy('m.createdAt', \SortDirection::Descending)
+                ->orderBy('m.id', \SortDirection::Descending)
                 ->setMaxResults(1)
                 ->getQuery()
                 ->getOneOrNullResult();
@@ -39,8 +39,8 @@ class UserSecurityCodeRepository extends ServiceEntityRepository {
                 ->setParameter('user', $user)
                 ->setParameter('trigger', $trigger)
                 ->setParameter('expire_at', new \DateTimeImmutable())
-                ->orderBy('m.createdAt', 'DESC')
-                ->orderBy('m.id', 'DESC')
+                ->orderBy('m.createdAt', \SortDirection::Descending)
+                ->orderBy('m.id', \SortDirection::Descending)
                 ->setMaxResults(1)
                 ->getQuery()
                 ->getOneOrNullResult();

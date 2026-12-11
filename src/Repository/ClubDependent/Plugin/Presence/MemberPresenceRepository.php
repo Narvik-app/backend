@@ -57,7 +57,7 @@ class MemberPresenceRepository extends ServiceEntityRepository implements Presen
     $query = $qb
       ->andWhere("m.member = :member")
       ->innerJoin("m.activities", "a", Join::WITH, $qb->expr()->eq("a.id", ":activity"))
-      ->orderBy("m.date", "DESC")
+      ->orderBy("m.date", \SortDirection::Descending)
       ->setParameter("activity", $activity)
       ->setParameter("member", $member)
       ->setMaxResults(1)
@@ -161,8 +161,8 @@ class MemberPresenceRepository extends ServiceEntityRepository implements Presen
     }
 
     // Stability sort by name
-    $qb->addOrderBy('mem.lastname', 'ASC')
-       ->addOrderBy('mem.firstname', 'ASC');
+    $qb->addOrderBy('mem.lastname', \SortDirection::Ascending)
+       ->addOrderBy('mem.firstname', \SortDirection::Ascending);
 
     $qb
       ->groupBy('mem.id')

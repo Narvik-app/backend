@@ -53,7 +53,7 @@ class InstallCommand extends Command {
     $this->io->section("Génération de la base données");
 
     $schemaManager = $this->em->getConnection()->createSchemaManager();
-    $tables = $schemaManager->listTables();
+    $tables = $schemaManager->introspectTables();
     if (count($tables) > 0) {
       foreach ($tables as $table) {
         if ($table->getName() === "member") { // We got the member table, we know the db schema is present
