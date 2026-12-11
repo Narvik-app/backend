@@ -27,7 +27,7 @@ class MileageRateRepository extends ServiceEntityRepository {
       ->andWhere('(r.maxFiscalPower IS NULL OR r.maxFiscalPower >= :fiscalPower)')
       ->setParameter('category', $category)
       ->setParameter('fiscalPower', $fiscalPower)
-      ->orderBy('r.tierOrder', 'ASC')
+      ->orderBy('r.tierOrder', \SortDirection::Ascending)
       ->getQuery()
       ->getResult();
 

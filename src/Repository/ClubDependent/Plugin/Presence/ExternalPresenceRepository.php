@@ -31,7 +31,7 @@ class ExternalPresenceRepository extends ServiceEntityRepository implements Pres
       ->where($qb->expr()->isNotNull("e.licence"))
       ->andWhere("e.club = :club")
       ->setParameter("club", $club)
-      ->orderBy("e.licence", "ASC")
+      ->orderBy("e.licence", \SortDirection::Ascending)
       ->getQuery()->getResult();
   }
 
