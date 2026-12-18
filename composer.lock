@@ -5679,16 +5679,16 @@
         },
         {
             "name": "sumup/sumup-php",
-            "version": "0.1.11",
+            "version": "0.1.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sumup/sumup-php.git",
-                "reference": "7214b0931c77fe7cb45d765decbfa7ca6c86fd71"
+                "reference": "e0dfdcdad927aefdd24ed173d746af8f55e6cbf7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sumup/sumup-php/zipball/7214b0931c77fe7cb45d765decbfa7ca6c86fd71",
-                "reference": "7214b0931c77fe7cb45d765decbfa7ca6c86fd71",
+                "url": "https://api.github.com/repos/sumup/sumup-php/zipball/e0dfdcdad927aefdd24ed173d746af8f55e6cbf7",
+                "reference": "e0dfdcdad927aefdd24ed173d746af8f55e6cbf7",
                 "shasum": ""
             },
             "require": {
@@ -5696,7 +5696,7 @@
                 "php": "^8.2"
             },
             "require-dev": {
-                "friendsofphp/php-cs-fixer": "3.95.30",
+                "friendsofphp/php-cs-fixer": "3.95.32",
                 "league/oauth2-client": "^2.9",
                 "phpstan/phpstan": "^2.1",
                 "phpunit/phpunit": "^9.6"
@@ -5734,9 +5734,9 @@
             ],
             "support": {
                 "issues": "https://github.com/sumup/sumup-php/issues",
-                "source": "https://github.com/sumup/sumup-php/tree/v0.1.11"
+                "source": "https://github.com/sumup/sumup-php/tree/v0.1.12"
             },
-            "time": "2026-11-17T15:09:53+00:00"
+            "time": "2026-12-09T13:05:33+00:00"
         },
         {
             "name": "symfony/asset",
