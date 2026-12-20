@@ -23,8 +23,8 @@ runs:
             pull: true
             load: true
             set: |
-              *.cache-from=type=gha,scope=${{ github.ref }}
-              *.cache-from=type=gha,scope=refs/heads/main
+              *.cache-from=type=gha,scope=${{ github.ref }},ignore-error=true
+              *.cache-from=type=gha,scope=refs/heads/main,ignore-error=true
               *.cache-to=type=gha,scope=${{ github.ref }},mode=max
 
         - name: Load images from cache
@@ -37,8 +37,8 @@ runs:
             pull: true
             load: true
             set: |
-              *.cache-from=type=gha,scope=${{ github.ref }}
-              *.cache-from=type=gha,scope=refs/heads/main
+              *.cache-from=type=gha,scope=${{ github.ref }},ignore-error=true
+              *.cache-from=type=gha,scope=refs/heads/main,ignore-error=true
 
         - name: Start services
           if: inputs.build-only == 'false'
