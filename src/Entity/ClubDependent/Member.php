@@ -379,9 +379,9 @@ class Member extends UuidEntity implements ClubLinkedEntityInterface {
   #[Assert\Choice(choices: ['M', 'F'])]
   private string $gender = "M";
 
-  #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+  #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
   #[Groups(['member-read', 'club-supervisor-write'])]
-  private ?\DateTimeInterface $birthday = null;
+  private ?\DateTimeImmutable $birthday = null;
 
   #[ORM\Column(length: 255, nullable: true)]
   #[Groups(['member-read', 'club-supervisor-write'])]
@@ -543,11 +543,11 @@ class Member extends UuidEntity implements ClubLinkedEntityInterface {
     return $this;
   }
 
-  public function getBirthday(): ?\DateTimeInterface {
+  public function getBirthday(): ?\DateTimeImmutable {
     return $this->birthday;
   }
 
-  public function setBirthday(?\DateTimeInterface $birthday): Member {
+  public function setBirthday(?\DateTimeImmutable $birthday): Member {
     $this->birthday = $birthday;
     return $this;
   }

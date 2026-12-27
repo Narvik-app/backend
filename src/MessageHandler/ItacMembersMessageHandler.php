@@ -89,7 +89,7 @@ class ItacMembersMessageHandler implements ResetInterface {
         ->setGender($record[ItacCsvHeaderMapping::GENDER->value])
         ->setLastname($record[ItacCsvHeaderMapping::LASTNAME->value])
         ->setFirstname($record[ItacCsvHeaderMapping::FIRSTNAME->value])
-        ->setBirthday(\DateTime::createFromFormat("d/m/Y", $record[ItacCsvHeaderMapping::BIRTHDAY->value]))
+        ->setBirthday(\DateTimeImmutable::createFromFormat("d/m/Y", $record[ItacCsvHeaderMapping::BIRTHDAY->value]))
         //->setHandisport($this->toBoolean($record[ItacCsvHeaderMapping::HANDISPORT->value]))
 
         ->setPostal1($record[ItacCsvHeaderMapping::POSTAL_1->value])
