@@ -13,7 +13,11 @@ runs:
         - name: Set up Docker Buildx
           uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
+        # GitHub can lose a cache blob while still listing its entry. BuildKit then fails with BlobNotFound
+        # (cache-from has no ignore-error option), so a failure here falls back to an uncached build below.
         - name: Build images and populate cache
+          id: build-cached
+          continue-on-error: true
           if: inputs.build-only == 'true'
           uses: docker/bake-action@59cb1203cd42bcefd40a1b6d73b589e48c86040e # v7.5.0
           with:
@@ -28,6 +32,8 @@ runs:
               *.cache-to=type=gha,scope=${{ github.ref }},mode=max
 
         - name: Load images from cache
+          id: load-cached
+          continue-on-error: true
           if: inputs.build-only == 'false'
           uses: docker/bake-action@59cb1203cd42bcefd40a1b6d73b589e48c86040e # v7.5.0
           with:
@@ -39,6 +45,25 @@ runs:
             set: |
               *.cache-from=type=gha,scope=${{ github.ref }}
               *.cache-from=type=gha,scope=refs/heads/main
+
+        - name: Warn about the cache failure
+          if: steps.build-cached.outcome == 'failure' || steps.load-cached.outcome == 'failure'
+          shell: bash
+          run: |
+            echo "::warning title=Docker cache::Cached build failed, retrying without cache. If the error is BlobNotFound, purge the Actions caches: gh cache delete --all"
+
+        # no-cache is required: the builder still holds references to the broken remote layers.
+        # A genuine build error fails again here, and fails the job.
+        - name: Build images without cache
+          if: steps.build-cached.outcome == 'failure' || steps.load-cached.outcome == 'failure'
+          uses: docker/bake-action@59cb1203cd42bcefd40a1b6d73b589e48c86040e # v7.5.0
+          with:
+            files: |
+              compose.yaml
+              .github/compose.ci.yaml
+            pull: true
+            load: true
+            no-cache: true
 
         - name: Start services
           if: inputs.build-only == 'false'
