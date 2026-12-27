@@ -207,6 +207,16 @@ jobs:
       -
         name: Doctrine Schema Validator
         run: docker compose exec -T php bin/console -e test doctrine:schema:validate
+      -
+        name: Symfony container deprecations
+        run: |
+          {
+            echo "### Symfony deprecations"
+            echo ""
+            echo "\`\`\`"
+            docker compose exec -T php bin/console -e test debug:container --deprecations
+            echo "\`\`\`"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
 
   code-quality:
     needs: build
