@@ -44,7 +44,9 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Serializer\Attribute\Context;
 use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Serializer\Normalizer\DateTimeNormalizer;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: MemberRepository::class)]
@@ -380,6 +382,7 @@ class Member extends UuidEntity implements ClubLinkedEntityInterface {
   private string $gender = "M";
 
   #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
+  #[Context(denormalizationContext: [DateTimeNormalizer::FORMAT_KEY => '!Y-m-d'])] // Date only, a time would be shifted by its timezone
   #[Groups(['member-read', 'club-supervisor-write'])]
   private ?\DateTimeImmutable $birthday = null;
 

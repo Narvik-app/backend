@@ -19,7 +19,9 @@ use App\Enum\ClubRole;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Serializer\Attribute\Context;
 use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Serializer\Normalizer\DateTimeNormalizer;
 
 #[ORM\Entity(repositoryClass: \App\Repository\ClubDependent\MemberControlRepository::class)]
 #[ORM\UniqueConstraint(name: 'member_control_member_type_unique', fields: ['member', 'type'])]
@@ -80,6 +82,7 @@ class MemberControl extends UuidEntity implements ClubLinkedEntityInterface, Tim
   private ?MemberControlType $type = null;
 
   #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
+  #[Context(denormalizationContext: [DateTimeNormalizer::FORMAT_KEY => '!Y-m-d'])] // Date only, a time would be shifted by its timezone
   #[Groups(['member-control', 'member-read', 'member-presence-read'])]
   private ?\DateTimeImmutable $date = null;
 

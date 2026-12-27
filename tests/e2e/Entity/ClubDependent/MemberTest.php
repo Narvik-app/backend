@@ -669,6 +669,19 @@ class MemberTest extends AbstractEntityClubLinkedTestCase {
     $this->assertResponseIsSuccessful();
   }
 
+  public function testBirthdayIsADateOnlyField(): void {
+    $iri = $this->getIriFromResource(_InitStory::MEMBER_member_club_1());
+    $this->loggedAsSupervisorClub1();
+
+    $this->makePatchRequest($iri, ['birthday' => '1990-05-17']);
+    $this->assertResponseIsSuccessful();
+    $this->assertJsonContains(['birthday' => '1990-05-17T00:00:00+00:00']);
+
+    // 1990-05-17 at midnight in France: storing it would silently shift the birthday to the 16th
+    $this->makePatchRequest($iri, ['birthday' => '1990-05-16T22:00:00.000Z']);
+    $this->assertResponseStatusCodeSame(ResponseCodeEnum::bad_request->value);
+  }
+
   public function testControlsAreEmbeddedInMemberPayload(): void {
     $member = _InitStory::MEMBER_member_club_1();
     $type = \App\Tests\Factory\MemberControlTypeFactory::createOne(['name' => 'QCM', 'icon' => 'i-heroicons-shield-check']);
