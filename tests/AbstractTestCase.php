@@ -6,13 +6,10 @@ use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
 use Doctrine\DBAL\Connection;
 use PHPUnit\Framework\Attributes\Before;
 use Symfony\Component\Filesystem\Filesystem;
-use Zenstruck\Foundry\Test\Factories;
-use Zenstruck\Foundry\Test\ResetDatabase;
+use Zenstruck\Foundry\Attribute\ResetDatabase;
 
+#[ResetDatabase]
 abstract class AbstractTestCase extends ApiTestCase {
-  use ResetDatabase;
-  use Factories;
-
   #[\Override]
   protected static ?bool $alwaysBootKernel = true; // We make the test ready for api-platform 5.0
 
