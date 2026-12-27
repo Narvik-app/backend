@@ -47,11 +47,11 @@ security:
         - { path: ^/users/-/reset-password, roles: PUBLIC_ACCESS }
         - { path: ^/unsubscribe, roles: PUBLIC_ACCESS }
 
-        - { path: ^/files, roles: [ROLE_USER, ROLE_BADGER] }
+        - { path: ^/files, allow_if: "is_granted('ROLE_USER') or is_granted('ROLE_BADGER')" }
 
-        - { path: ^/self, roles: [ ROLE_USER, ROLE_BADGER ] }
+        - { path: ^/self, allow_if: "is_granted('ROLE_USER') or is_granted('ROLE_BADGER')" }
 
-        - { path: ^/clubs, roles: [ROLE_USER, ROLE_BADGER] } # ClubDepend access control is defined directly in the entities
+        - { path: ^/clubs, allow_if: "is_granted('ROLE_USER') or is_granted('ROLE_BADGER')" } # ClubDepend access control is defined directly in the entities
 
         - { path: ^/age-categories, roles: [ROLE_USER] }
         - { path: ^/mileage-rates, roles: [ROLE_USER] }
