@@ -48,7 +48,7 @@ trait PresenceRepositoryTrait {
       $this->applyTodayConstraint($qb)
             ->andWhere($qb->expr()->eq('m.' . $this->getClassName()::getClubSqlPath(), ':club'))
             ->setParameter(':club', $club)
-            ->orderBy('m.createdAt', 'DESC')
+            ->orderBy('m.createdAt', \SortDirection::Descending)
             ->getQuery()->getResult()
       ;
   }
@@ -57,7 +57,7 @@ trait PresenceRepositoryTrait {
     $qb = $this->createQueryBuilder('m');
     return
       $qb->innerJoin("m.activities", "a", Join::WITH, $qb->expr()->eq("a.id", ":activity"))
-         ->orderBy("m.date", "DESC")
+         ->orderBy("m.date", \SortDirection::Descending)
          ->setParameter("activity", $activity)
          ->getQuery()->getResult()
       ;

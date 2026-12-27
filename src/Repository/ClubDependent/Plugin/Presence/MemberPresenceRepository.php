@@ -157,7 +157,7 @@ class MemberPresenceRepository extends ServiceEntityRepository implements Presen
       if (!isset($allowedFields[$field])) {
         continue;
       }
-      $qb->addOrderBy($allowedFields[$field], $direction);
+      $qb->addOrderBy($allowedFields[$field], strtoupper((string) $direction) === 'DESC' ? \SortDirection::Descending : \SortDirection::Ascending);
     }
 
     // Stability sort by name
