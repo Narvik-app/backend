@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Controller\Abstract\AbstractController;
 use App\Service\WebauthnService;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -16,7 +17,7 @@ use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
  */
 class PasskeyLoginOptions extends AbstractController {
 
-  public function __invoke(Request $request, WebauthnService $webauthnService, RateLimiterFactoryInterface $passkeyOptionsLimiter): JsonResponse {
+  public function __invoke(Request $request, WebauthnService $webauthnService, #[Target('passkey_options')] RateLimiterFactoryInterface $passkeyOptionsLimiter): JsonResponse {
     try {
       $passkeyOptionsLimiter->create($request->getClientIp() ?? 'unknown')->consume(1)->ensureAccepted();
     } catch (RateLimitExceededException) {

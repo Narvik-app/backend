@@ -4,6 +4,7 @@ namespace App\Service;
 
 use App\Entity\User;
 use App\Enum\UserRole;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 
@@ -14,7 +15,7 @@ use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 final readonly class LoginGuardService {
   public function __construct(
     private RequestStack $requestStack,
-    private RateLimiterFactoryInterface $ipLoginLimiter,
+    #[Target('ip_login')] private RateLimiterFactoryInterface $ipLoginLimiter,
   ) {
   }
 
