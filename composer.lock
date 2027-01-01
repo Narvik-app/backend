@@ -6975,16 +6975,16 @@
         },
         {
             "name": "symfony/expression-language",
-            "version": "v8.2.2",
+            "version": "v8.2.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/expression-language.git",
-                "reference": "0c8950e40c2289fcf351a1b06af10dbc55daf194"
+                "reference": "284396b655fd21e93f46a18034a8826eeef6b3ba"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/expression-language/zipball/0c8950e40c2289fcf351a1b06af10dbc55daf194",
-                "reference": "0c8950e40c2289fcf351a1b06af10dbc55daf194",
+                "url": "https://api.github.com/repos/symfony/expression-language/zipball/284396b655fd21e93f46a18034a8826eeef6b3ba",
+                "reference": "284396b655fd21e93f46a18034a8826eeef6b3ba",
                 "shasum": ""
             },
             "require": {
@@ -7019,7 +7019,7 @@
             "description": "Provides an engine that can compile and evaluate expressions",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/expression-language/tree/v8.2.2"
+                "source": "https://github.com/symfony/expression-language/tree/v8.2.3"
             },
             "funding": [
                 {
@@ -7039,7 +7039,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-15T18:50:07+00:00"
+            "time": "2026-12-28T20:11:03+00:00"
         },
         {
             "name": "symfony/filesystem",
@@ -8028,16 +8028,16 @@
         },
         {
             "name": "symfony/mime",
-            "version": "v8.2.2",
+            "version": "v8.2.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/mime.git",
-                "reference": "22111da90250ee557ebd67161ae7e66cb7b95f90"
+                "reference": "f42731916f2706b42e3f8081f30eabb445508380"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/mime/zipball/22111da90250ee557ebd67161ae7e66cb7b95f90",
-                "reference": "22111da90250ee557ebd67161ae7e66cb7b95f90",
+                "url": "https://api.github.com/repos/symfony/mime/zipball/f42731916f2706b42e3f8081f30eabb445508380",
+                "reference": "f42731916f2706b42e3f8081f30eabb445508380",
                 "shasum": ""
             },
             "require": {
@@ -8097,7 +8097,7 @@
                 "mime-type"
             ],
             "support": {
-                "source": "https://github.com/symfony/mime/tree/v8.2.2"
+                "source": "https://github.com/symfony/mime/tree/v8.2.3"
             },
             "funding": [
                 {
@@ -8117,7 +8117,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-16T07:35:04+00:00"
+            "time": "2026-12-28T20:21:39+00:00"
         },
         {
             "name": "symfony/monolog-bridge",
