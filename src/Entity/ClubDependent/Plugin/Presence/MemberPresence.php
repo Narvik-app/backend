@@ -38,7 +38,9 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Serializer\Attribute\Context;
 use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Serializer\Normalizer\DateTimeNormalizer;
 
 #[ORM\Entity(repositoryClass: MemberPresenceRepository::class)]
 #[ORM\Index(name: 'idx_member_presence_member_date', columns: ['member_id', 'date'])]
@@ -194,6 +196,7 @@ class MemberPresence extends UuidEntity implements TimestampEntityInterface, Clu
   private ?Member $member = null;
 
   #[ORM\Column(type: Types::DATE_IMMUTABLE)]
+  #[Context(denormalizationContext: [DateTimeNormalizer::FORMAT_KEY => '!Y-m-d'])] // Date only, a time would be shifted by its timezone
   #[Groups(['member-presence'])]
   private ?\DateTimeImmutable $date = null;
 

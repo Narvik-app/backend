@@ -15,6 +15,7 @@ use League\OAuth2\Server\Repositories\RefreshTokenRepositoryInterface;
 use League\OAuth2\Server\ResponseTypes\BearerTokenResponse;
 use Nyholm\Psr7\Response as Psr7Response;
 use Symfony\Bridge\PsrHttpMessage\Factory\HttpFoundationFactory;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -36,7 +37,7 @@ class SecurityController extends AbstractController {
     RefreshTokenRepositoryInterface $refreshTokenRepository,
     ClubRepository $clubRepository,
     ClubService $clubService,
-    RateLimiterFactoryInterface $badgerLoginLimiter
+    #[Target('badger_login')] RateLimiterFactoryInterface $badgerLoginLimiter
   ): Response {
     $json = $this->checkAndGetJsonValues($request, ['token', 'club']);
 

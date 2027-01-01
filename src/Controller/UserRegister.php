@@ -12,6 +12,7 @@ use App\Repository\ClubRepository;
 use App\Repository\UserRepository;
 use App\Service\ClubService;
 use App\Service\UserService;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -25,7 +26,7 @@ class UserRegister extends AbstractController {
     private readonly UserService $userService,
     private readonly ClubRepository $clubRepository,
     private readonly ClubService $clubService,
-    private readonly RateLimiterFactoryInterface $ipRegisterLimiter,
+    #[Target('ip_register')] private readonly RateLimiterFactoryInterface $ipRegisterLimiter,
   ) {
   }
 

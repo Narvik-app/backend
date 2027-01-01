@@ -15,6 +15,7 @@ use App\Repository\UserSecurityCodeRepository;
 use App\Service\ClubService;
 use App\Service\TurnstileService;
 use App\Service\UserService;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -27,7 +28,7 @@ class BadgerQuickLogin extends AbstractController {
     private readonly UserSecurityCodeRepository $userSecurityCodeRepository,
     private readonly UserService $userService,
     private readonly TurnstileService $turnstileService,
-    private readonly RateLimiterFactoryInterface $badgerLoginLimiter
+    #[Target('badger_login')] private readonly RateLimiterFactoryInterface $badgerLoginLimiter
   ) {
   }
 

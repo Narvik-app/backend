@@ -9,6 +9,7 @@ use App\Repository\UserRepository;
 use App\Service\TurnstileService;
 use App\Service\UserService;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -18,7 +19,7 @@ use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 
 class UserInitiateRegister extends AbstractController {
 
-  public function __invoke(Request $request, UserRepository $userRepository, UserService $userService, EntityManagerInterface $em, TurnstileService $turnstileService, RateLimiterFactoryInterface $ipRegisterLimiter): JsonResponse {
+  public function __invoke(Request $request, UserRepository $userRepository, UserService $userService, EntityManagerInterface $em, TurnstileService $turnstileService, #[Target('ip_register')] RateLimiterFactoryInterface $ipRegisterLimiter): JsonResponse {
     $limiter = $ipRegisterLimiter->create($request->getClientIp());
     try {
       $limiter->consume(1)->ensureAccepted();

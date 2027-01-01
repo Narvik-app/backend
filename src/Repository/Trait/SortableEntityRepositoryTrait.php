@@ -10,7 +10,7 @@ trait SortableEntityRepositoryTrait {
   public function getLatestAvailableWeight(Club $club): int {
     $query = $this->createQueryBuilder('i')
                   ->andWhere('i.club = :club')
-                  ->orderBy('i.weight', "DESC")
+                  ->orderBy('i.weight', \SortDirection::Descending)
                   ->setParameter('club', $club)
                   ->setMaxResults(1)
                   ->getQuery();
@@ -33,7 +33,7 @@ trait SortableEntityRepositoryTrait {
 
   public function getUpperItem(Club $club, int $currentWeight): ?SortableEntityInterface {
     $query = $this->createQueryBuilder('i')
-                  ->orderBy('i.weight', "DESC")
+                  ->orderBy('i.weight', \SortDirection::Descending)
                   ->andWhere('i.weight < :weight')
                   ->andWhere('i.club = :club')
                   ->setParameter('weight', $currentWeight)
@@ -50,7 +50,7 @@ trait SortableEntityRepositoryTrait {
 
   public function getLowerItem(Club $club, int $currentWeight): ?SortableEntityInterface {
     $query = $this->createQueryBuilder('i')
-                  ->orderBy('i.weight', "ASC")
+                  ->orderBy('i.weight', \SortDirection::Ascending)
                   ->andWhere('i.weight > :weight')
                   ->andWhere('i.club = :club')
                   ->setParameter('weight', $currentWeight)

@@ -6,6 +6,7 @@ use App\Entity\User;
 use App\Service\LoginGuardService;
 use League\Bundle\OAuth2ServerBundle\Event\UserResolveEvent;
 use League\Bundle\OAuth2ServerBundle\OAuth2Events;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -19,7 +20,7 @@ final readonly class LoginSubscriber
 {
     public function __construct(
       private RequestStack $requestStack,
-      private RateLimiterFactoryInterface $userIpLoginLimiter,
+      #[Target('user_ip_login')] private RateLimiterFactoryInterface $userIpLoginLimiter,
       private LoginGuardService $loginGuard,
       private UserProviderInterface $userProvider,
       private UserPasswordHasherInterface $userPasswordHasher,

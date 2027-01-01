@@ -35,7 +35,9 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Context;
 use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Serializer\Normalizer\DateTimeNormalizer;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: TimeAndTravelExportRepository::class)]
@@ -124,11 +126,13 @@ class TimeAndTravelExport extends UuidEntity implements TimestampEntityInterface
   private TimeAndTravelExportGenerationStatus $generationStatus = TimeAndTravelExportGenerationStatus::idle;
 
   #[ORM\Column(type: Types::DATE_IMMUTABLE)]
+  #[Context(denormalizationContext: [DateTimeNormalizer::FORMAT_KEY => '!Y-m-d'])] // Date only, a time would be shifted by its timezone
   #[Groups(['time-and-travel-export', 'time-and-travel-export-write', 'time-and-travel-export-attestation'])]
   #[Assert\NotNull]
   private ?\DateTimeImmutable $startDate = null;
 
   #[ORM\Column(type: Types::DATE_IMMUTABLE)]
+  #[Context(denormalizationContext: [DateTimeNormalizer::FORMAT_KEY => '!Y-m-d'])] // Date only, a time would be shifted by its timezone
   #[Groups(['time-and-travel-export', 'time-and-travel-export-write', 'time-and-travel-export-attestation'])]
   #[Assert\NotNull]
   #[Assert\GreaterThanOrEqual(propertyPath: 'startDate')]
