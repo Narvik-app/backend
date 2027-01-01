@@ -143,7 +143,7 @@ class ClubTest extends AbstractEntityApiTestCase {
       'loggedAsAdminClub1',
     ];
     foreach ($success as $function) {
-      $this->$function();
+      $this->{$function}();
       $this->makeGetRequest($iri);
       $this->assertJsonContains($payloadMatch);
     }
@@ -153,7 +153,7 @@ class ClubTest extends AbstractEntityApiTestCase {
       'loggedAsMemberClub1',
     ];
     foreach ($denied as $function) {
-      $this->$function();
+      $this->{$function}();
       $response = $this->makeGetRequest($iri);
       $this->assertJsonNotHasKey('badgerToken', $response);
     }

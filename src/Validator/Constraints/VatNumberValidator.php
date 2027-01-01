@@ -65,7 +65,7 @@ class VatNumberValidator extends ConstraintValidator
 
         $method = 'validate' . $countryCode;
         if (method_exists($this, $method)) {
-            if (!$this->$method($value)) {
+            if (!$this->{$method}($value)) {
                 $this->addViolation($value, $constraint);
             }
         }

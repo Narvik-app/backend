@@ -130,7 +130,7 @@ class MetricProvider implements ProviderInterface {
     if (in_array($identifier, self::METRICS)) {
       $getter = "get" . str_replace("-", "", $identifier);
       if (method_exists($this, $getter)) {
-        return $this->$getter($identifier);
+        return $this->{$getter}($identifier);
       }
     }
     return null;
