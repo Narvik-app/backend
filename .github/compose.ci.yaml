@@ -3,6 +3,12 @@ services:
     build:
       context: .
       target: frankenphp_dev
+    # Some GitHub runners have a proxy listening on 127.0.0.2:443, which prevents binding 0.0.0.0:443
+    # ("address already in use"), see https://github.com/actions/runner-images/issues/15496
+    # Port 80 stays on every address: the frontend e2e workflow also publishes "80:80", both entries must merge
+    ports: !override
+      - "80:80"
+      - "127.0.0.1:443:443"
     volumes:
       - ./:/app
       - app_var:/app/var
