@@ -108,7 +108,7 @@ class SeasonTest extends AbstractEntityApiTestCase {
 
   public function testCreateSeasonWithSameName(): void {
     $this->loggedAsSuperAdmin();
-    $this->makePostRequest($this->getRootUrl(), ['name' => '2024/2025']);
+    $this->makePostRequest($this->getRootUrl(), ['name' => SeasonStory::season_current()->getName()]);
     $this->assertResponseStatusCodeSame(ResponseCodeEnum::unprocessable_422->value);
     $this->assertJsonContains([
       "detail" => "name: This value is already used.",

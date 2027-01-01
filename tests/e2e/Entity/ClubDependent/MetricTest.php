@@ -534,8 +534,9 @@ class MetricTest extends AbstractEntityClubLinkedTestCase {
     $club1 = _InitStory::club_1();
     $cash = SalePaymentModeFactory::createOne(['kind' => SalePaymentModeKind::payment]);
 
-    // One sale safely inside last season, one safely inside the current one.
-    $previousSeasonDate = \App\Service\SeasonService::getPreviousSeasonEndDate($club1)->modify('-10 days');
+    // One sale safely inside last season (and older than the 30 days of request 1, even when the
+    // season has just started), one safely inside the current one.
+    $previousSeasonDate = \App\Service\SeasonService::getPreviousSeasonEndDate($club1)->modify('-60 days');
     SaleFactory::createOne(['createdAt' => $previousSeasonDate, 'paymentMode' => $cash, 'price' => '50.00']);
     SaleFactory::createOne(['createdAt' => new \DateTimeImmutable(), 'paymentMode' => $cash, 'price' => '10.00']);
 
